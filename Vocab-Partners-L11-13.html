@@ -1,0 +1,270 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body>
+<title>Vocab Partners L11–13</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&family=Noto+Sans+SC:wght@500;700&display=swap">
+<style>
+/* Layout: one shared card on a "table" between two partners; the reader's color frames the card and swaps every turn. */
+:root{
+  --bg:#f1f3f6; --table:#e3e7ee; --surface:#ffffff; --ink:#18212e; --muted:#5b6678; --line:#cdd4df;
+  --a:#0f7c7a; --a-soft:#d9f1ef; --b:#b83a72; --b-soft:#f8e0eb; --ok:#1f8a55; --ok-soft:#dcf2e4; --again:#b26a00; --again-soft:#fdeccd; --focus:#2b6cb0;
+  --turn:var(--a); --turn-soft:var(--a-soft);
+  --display:"Sora","Avenir Next",system-ui,sans-serif;
+  --body:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --han:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12161d; --table:#1a2029; --surface:#1f2631; --ink:#e8edf4; --muted:#9fabbd; --line:#334052;
+  --a:#4fc9c5; --a-soft:#163636; --b:#ef7fb0; --b-soft:#3d1c2b; --ok:#5fd394; --ok-soft:#173726; --again:#f0b24f; --again-soft:#3a2a10; --focus:#7cb9e8; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12161d; --table:#1a2029; --surface:#1f2631; --ink:#e8edf4; --muted:#9fabbd; --line:#334052;
+  --a:#4fc9c5; --a-soft:#163636; --b:#ef7fb0; --b-soft:#3d1c2b; --ok:#5fd394; --ok-soft:#173726; --again:#f0b24f; --again-soft:#3a2a10; --focus:#7cb9e8; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--body)}
+.wrap{max-width:900px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:16px}
+h1,h2,p{margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.han{font-family:var(--han)}
+
+header{display:grid;gap:6px}
+h1{font:800 clamp(28px,5vw,44px)/1.1 var(--display);letter-spacing:-.02em;text-wrap:balance}
+.sub{color:var(--muted)}
+
+/* Partners */
+.partners{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pt{border:2px solid var(--line);border-radius:14px;background:var(--surface);padding:10px 12px;display:grid;gap:4px;transition:border-color .2s,background .2s}
+.pt label{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.pt input{border:0;border-bottom:2px solid var(--line);background:transparent;padding:2px 0;font-weight:700;font-size:18px;width:100%;min-width:0}
+.pt .score{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.pt.on{border-color:var(--c);background:var(--cs)}
+.pt.on .role{color:var(--c)}
+.role{font-weight:800;font-size:14px}
+#ptA{--c:var(--a);--cs:var(--a-soft)} #ptB{--c:var(--b);--cs:var(--b-soft)}
+
+/* Controls */
+.controls{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:15px}
+.controls select{border:2px solid var(--line);border-radius:10px;background:var(--surface);padding:5px 8px}
+.chipbtn{border:2px solid var(--line);border-radius:999px;background:var(--surface);padding:5px 12px;font-weight:700;font-size:14px}
+.chipbtn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.linkbtn{border:0;background:none;padding:4px 0;color:var(--muted);text-decoration:underline;text-underline-offset:3px;font-size:14px}
+.linkbtn.armed{color:var(--again);font-weight:800}
+
+/* Table + card */
+.table{background:var(--table);border-radius:22px;padding:clamp(14px,3vw,26px);display:grid;gap:14px}
+.turn{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.turn .who{font:800 18px/1.2 var(--display);color:var(--turn)}
+.turn .count{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.card{background:var(--surface);border:3px solid var(--turn);border-radius:18px;box-shadow:0 6px 0 var(--turn);padding:clamp(18px,4vw,34px) 18px;display:grid;gap:14px;justify-items:center;text-align:center;min-height:300px;align-content:center;transition:border-color .25s,box-shadow .25s}
+.num{font:700 14px/1 var(--body);color:var(--muted);letter-spacing:.08em}
+.zh{font:700 clamp(46px,11vw,92px)/1.15 var(--han);letter-spacing:.04em;overflow-wrap:anywhere}
+.zh.long{font-size:clamp(36px,8vw,72px)}
+.reveal{display:grid;gap:8px;justify-items:center;width:100%}
+.py{font:700 clamp(24px,5vw,34px)/1.25 var(--body);color:var(--turn)}
+.en{font:600 clamp(19px,3.6vw,24px)/1.35 var(--body);max-width:32ch}
+.slot{border:2px dashed var(--line);border-radius:12px;padding:8px 16px;color:var(--muted);font-size:15px;min-width:min(320px,100%)}
+.say{border:2px solid var(--turn);color:var(--turn);background:var(--surface);border-radius:999px;padding:4px 14px;font-weight:800;font-size:14px}
+.step{font-size:16px;color:var(--ink);background:var(--turn-soft);border-radius:12px;padding:10px 14px;text-align:center}
+.step b{color:var(--turn)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.big{border:2px solid var(--turn);background:var(--turn);color:#fff;border-radius:12px;padding:11px 20px;font-weight:800;font-size:17px;min-width:170px}
+.big.got{background:var(--ok);border-color:var(--ok)}
+.big.again{background:var(--surface);color:var(--again);border-color:var(--again)}
+.nav{display:flex;justify-content:space-between;gap:10px}
+.navbtn{border:2px solid var(--line);background:var(--surface);border-radius:10px;padding:6px 14px;font-weight:700;font-size:15px}
+
+/* Overview grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.tile{border:2px solid var(--line);border-radius:10px;background:var(--surface);padding:6px 8px;text-align:left;display:grid;gap:2px}
+.tile .n{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.tile .t{font:700 19px/1.3 var(--han);overflow-wrap:anywhere}
+.tile.got{border-color:var(--ok);background:var(--ok-soft)}
+.tile.again{border-color:var(--again);background:var(--again-soft)}
+.tile.cur{outline:3px solid var(--turn);outline-offset:1px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:2px solid}
+details{background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:10px 14px}
+summary{cursor:pointer;font-weight:800}
+details[open] summary{margin-bottom:10px}
+
+.done{background:var(--surface);border:3px solid var(--ink);border-radius:18px;padding:22px;display:grid;gap:10px;text-align:center;justify-items:center}
+.done h2{font:800 clamp(24px,4vw,32px)/1.2 var(--display)}
+.done .again-list{font:700 24px/1.6 var(--han)}
+
+@media (max-width:520px){
+  .partners{grid-template-columns:1fr 1fr;gap:8px}
+  .pt input{font-size:16px}
+  .big{min-width:0;flex:1 1 140px}
+  .card{min-height:260px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Vocab Partners <span class="han">L11–13</span></h1>
+    <p class="sub">Lessons 11–13 vocabulary test words · 69 words and phrases · work in pairs</p>
+  </header>
+
+  <section class="partners" aria-label="Partners">
+    <div class="pt" id="ptA"><label for="nameA">Partner A</label><input id="nameA" type="text" autocomplete="off" placeholder="Name"><span class="role" id="roleA">Reader</span><span class="score" id="scoreA">0 read correctly</span></div>
+    <div class="pt" id="ptB"><label for="nameB">Partner B</label><input id="nameB" type="text" autocomplete="off" placeholder="Name"><span class="role" id="roleB">Checker</span><span class="score" id="scoreB">0 read correctly</span></div>
+  </section>
+
+  <div class="controls">
+    <label>Words <select id="setSel"><option value="all">All 1–69</option><option value="p1">Page 1 · 1–33</option><option value="p2">Page 2 · 34–69</option><option value="again">Practice again pile</option></select></label>
+    <button type="button" class="chipbtn" id="shuffleBtn" aria-pressed="false">Shuffle</button>
+    <button type="button" class="linkbtn" id="resetBtn">Start over</button>
+  </div>
+
+  <section class="table" id="table" aria-label="Shared card">
+    <div class="turn"><span class="who" id="who">A reads · B checks</span><span class="count" id="count">1 / 69</span></div>
+    <div class="card" id="card">
+      <span class="num" id="num">#1</span>
+      <span class="zh" id="zh" lang="zh">就在前面</span>
+      <div class="reveal">
+        <div class="slot" id="pySlot">Pinyin is hidden</div>
+        <div class="slot" id="enSlot">Meaning is hidden</div>
+      </div>
+    </div>
+    <p class="step" id="step"></p>
+    <div class="actions" id="actions"></div>
+    <div class="nav"><button type="button" class="navbtn" id="prevBtn">← Back</button><button type="button" class="navbtn" id="skipBtn">Skip →</button></div>
+  </section>
+
+  <section class="done" id="done" hidden aria-live="polite"></section>
+
+  <details id="overview">
+    <summary>See all words and jump to one</summary>
+    <div class="legend"><span><i style="border-color:var(--ok);background:var(--ok-soft)"></i>Read correctly</span><span><i style="border-color:var(--again);background:var(--again-soft)"></i>Practice again</span></div>
+    <div class="grid" id="grid" style="margin-top:10px"></div>
+  </details>
+</div>
+
+<script>
+/* [Chinese, pinyin, English] — quiz order 1–69 */
+var V=[
+["就在前面","jiù zài qiánmian","(it’s) right up ahead"],["日本东京","Rìběn Dōngjīng","Tokyo, Japan"],["过了红绿灯往右拐","guò le hónglǜdēng wǎng yòu guǎi","after the traffic light, turn right"],
+["春天很暖和","chūntiān hěn nuǎnhuo","Spring is very warm."],["夏天太热了","xiàtiān tài rè le","Summer is too hot."],["一杯冰茶","yì bēi bīngchá","a glass of iced tea"],
+["少放盐","shǎo fàng yán","use less salt"],["不要放肉","búyào fàng ròu","don’t put any meat in"],["一直走","yìzhí zǒu","go straight"],
+["明天有面试","míngtiān yǒu miànshì","to have an interview tomorrow"],["秋天很舒服","qiūtiān hěn shūfu","Fall is very comfortable."],["往左拐","wǎng zuǒ guǎi","turn left"],
+["王师傅","Wáng shīfu","Master Wang (a chef or driver)"],["第一次","dì yī cì","the first time"],["离这儿很近","lí zhèr hěn jìn","very close to here"],
+["点一些菜","diǎn yìxiē cài","to order some dishes"],["在运动场旁边","zài yùndòngchǎng pángbiān","next to the sports field"],["什么地方","shénme dìfang","what place; where"],
+["会说日文","huì shuō Rìwén","can speak Japanese"],["一碗米饭","yì wǎn mǐfàn","a bowl of rice"],["往前走","wǎng qián zǒu","go forward"],
+["从这儿往南走","cóng zhèr wǎng nán zǒu","go south from here"],["一盘素饺子","yì pán sù jiǎozi","a plate of vegetable dumplings"],["好极了","hǎo jí le","excellent; extremely good"],
+["往右拐","wǎng yòu guǎi","turn right"],["忘了带饭卡","wàng le dài fànkǎ","forgot to bring the meal card"],["家常豆腐","jiācháng dòufu","home-style tofu"],
+["刚才","gāngcái","just now"],["够不够","gòu bu gòu","Is it enough?"],["去过中国城","qù guo Zhōngguóchéng","have been to Chinatown"],
+["好像没有位子","hǎoxiàng méiyǒu wèizi","it seems there are no seats"],["到路口往西拐","dào lùkǒu wǎng xī guǎi","at the intersection, turn west"],["糖醋鱼又甜又酸","tángcùyú yòu tián yòu suān","Sweet and sour fish is both sweet and sour."],
+["怎么办","zěnme bàn","What should (we) do?"],["酸辣汤","suānlàtāng","hot and sour soup"],["我渴了","wǒ kě le","I’m thirsty."],
+["下雪了","xià xuě le","It’s snowing."],["凉拌黄瓜","liángbàn huánggua","cucumber salad"],["用谷歌地图","yòng Gǔgē dìtú","to use Google Maps"],
+["书店里边","shūdiàn lǐbian","inside the bookstore"],["去公园滑冰","qù gōngyuán huábīng","to go ice skating in the park"],["又下雨了","yòu xià yǔ le","It’s raining again."],
+["红烧牛肉","hóngshāo niúròu","beef braised in soy sauce"],["没听清楚","méi tīng qīngchu","didn’t hear clearly"],["青菜","qīngcài","green vegetables"],
+["这张桌子没有人","zhè zhāng zhuōzi méiyǒu rén","Nobody is at this table."],["学生活动中心","xuésheng huódòng zhōngxīn","student activity center"],["听错了","tīng cuò le","heard it wrong"],
+["服务员，点菜","fúwùyuán, diǎn cài","Waiter, (we’d like) to order."],["离学校很远","lí xuéxiào hěn yuǎn","very far from school"],["回加州去","huí Jiāzhōu qu","to go back to California"],
+["冬天很冷","dōngtiān hěn lěng","Winter is very cold."],["出去吃饭","chūqu chī fàn","to go out to eat"],["上海饭馆儿","Shànghǎi fànguǎnr","a Shanghai restaurant"],
+["在中间","zài zhōngjiān","in the middle"],["明天会更冷","míngtiān huì gèng lěng","Tomorrow will be even colder."],["加州那么好玩儿","Jiāzhōu nàme hǎowánr","California is so much fun."],
+["没关系","méi guānxi","It doesn’t matter. That’s OK."],["不但便宜，而且好吃","búdàn piányi, érqiě hǎochī","not only cheap, but also delicious"],["约朋友","yuē péngyou","to make plans with friends"],
+["快上菜","kuài shàng cài","serve the food quickly"],["网上的天气预报","wǎngshang de tiānqì yùbào","the weather forecast online"],["我饿了","wǒ è le","I’m hungry."],
+["拿东西","ná dōngxi","to pick up things"],["东南西北","dōng nán xī běi","east, south, west, north"],["白菜刚卖完","báicài gāng mài wán","The bok choy just sold out."],
+["非常糟糕","fēicháng zāogāo","really terrible"],["今天比昨天冷","jīntiān bǐ zuótiān lěng","Today is colder than yesterday."],["别放味精","bié fàng wèijīng","don’t put in MSG"]];
+
+var $=function(id){return document.getElementById(id);};
+var KEY="zhu-vocab-partners-l11-13-v1";
+var S={names:["",""],set:"all",shuffle:false,order:null,pos:0,turn:0,stage:0,marks:{},scores:[0,0],again:[]};
+try{ var s=JSON.parse(localStorage.getItem(KEY)||"null"); if(s&&s.marks) S=Object.assign(S,s); }catch(e){}
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }
+
+function baseList(){ var a=[],i;
+  if(S.set==="p1") for(i=0;i<33;i++) a.push(i);
+  else if(S.set==="p2") for(i=33;i<69;i++) a.push(i);
+  else if(S.set==="again") a=S.again.slice().sort(function(x,y){return x-y;});
+  else for(i=0;i<69;i++) a.push(i);
+  return a; }
+function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function buildOrder(){ var b=baseList(); S.order=S.shuffle?shuffle(b):b; S.pos=0; S.stage=0; }
+if(!S.order||!S.order.length) buildOrder();
+
+var hasVoice="speechSynthesis" in window;
+function speak(t){ try{ var u=new SpeechSynthesisUtterance(t.replace(/…/g,"，")); u.lang="zh-CN"; u.rate=.8; speechSynthesis.cancel(); speechSynthesis.speak(u);}catch(e){} }
+function name(i){ return (S.names[i]||"").trim()||(i?"B":"A"); }
+
+function render(){
+  var A=S.turn, reader=name(A), checker=name(1-A);
+  document.documentElement.style.setProperty("--turn",A?"var(--b)":"var(--a)");
+  document.documentElement.style.setProperty("--turn-soft",A?"var(--b-soft)":"var(--a-soft)");
+  $("ptA").classList.toggle("on",A===0); $("ptB").classList.toggle("on",A===1);
+  $("roleA").textContent=A===0?"Reader this turn":"Checker this turn"; $("roleB").textContent=A===1?"Reader this turn":"Checker this turn";
+  $("scoreA").textContent=S.scores[0]+" read correctly"; $("scoreB").textContent=S.scores[1]+" read correctly";
+  $("setSel").value=S.set; $("shuffleBtn").setAttribute("aria-pressed",S.shuffle);
+  var n=S.order.length;
+  if(!n){ $("table").hidden=true; $("done").hidden=false; $("done").innerHTML='<h2>The practice-again pile is empty</h2><p>Choose another set of words above.</p>'; renderGrid(); return; }
+  if(S.pos>=n){ finish(); renderGrid(); return; }
+  $("table").hidden=false; $("done").hidden=true;
+  var i=S.order[S.pos], w=V[i];
+  $("who").textContent=reader+" reads · "+checker+" checks";
+  $("count").textContent=(S.pos+1)+" / "+n;
+  $("num").textContent="#"+(i+1);
+  var zh=$("zh"); zh.textContent=w[0]; zh.classList.toggle("long",w[0].length>5);
+  var py=$("pySlot"), en=$("enSlot");
+  if(S.stage>=1){ py.className="py"; py.innerHTML=esc(w[1])+(hasVoice?' <button type="button" class="say" id="sayBtn" aria-label="Hear it">▶ Hear it</button>':""); }
+  else { py.className="slot"; py.textContent="Pinyin is hidden"; }
+  if(S.stage>=2){ en.className="en"; en.textContent=w[2]; } else { en.className="slot"; en.textContent="Meaning is hidden"; }
+  var step=$("step"), act=$("actions");
+  if(S.stage===0){ step.innerHTML='<b>'+esc(reader)+'</b>: read the Chinese out loud. Together, <b>guess what it means</b>. Then '+esc(checker)+' taps to check the pinyin.';
+    act.innerHTML='<button type="button" class="big" id="go1">Show pinyin</button>'; }
+  else if(S.stage===1){ step.innerHTML='<b>'+esc(checker)+'</b>: did '+esc(reader)+' read every tone right? Now say the meaning you agreed on, then check it.';
+    act.innerHTML='<button type="button" class="big" id="go2">Show meaning</button>'; }
+  else { step.innerHTML='<b>'+esc(checker)+'</b>: did '+esc(reader)+' read it correctly and know the meaning?';
+    act.innerHTML='<button type="button" class="big got" id="gotBtn">✓ Got it</button><button type="button" class="big again" id="againBtn">↻ Practice again</button>'; }
+  if($("go1")) $("go1").onclick=function(){ S.stage=1; save(); render(); };
+  if($("go2")) $("go2").onclick=function(){ S.stage=2; save(); render(); };
+  if($("gotBtn")) $("gotBtn").onclick=function(){ rate(true); };
+  if($("againBtn")) $("againBtn").onclick=function(){ rate(false); };
+  if($("sayBtn")) $("sayBtn").onclick=function(){ speak(w[0]); };
+  $("prevBtn").disabled=S.pos===0;
+  renderGrid();
+}
+function rate(ok){
+  var i=S.order[S.pos], prev=S.marks[i];
+  if(ok){ if(prev!=="got") S.scores[S.turn]++; S.marks[i]="got"; S.again=S.again.filter(function(x){return x!==i;}); }
+  else { S.marks[i]="again"; if(S.again.indexOf(i)<0) S.again.push(i); }
+  next(true);
+}
+function next(switchTurn){ S.pos++; S.stage=0; if(switchTurn) S.turn=1-S.turn; save(); render(); if(S.pos<S.order.length) $("card").scrollIntoView({behavior:"smooth",block:"nearest"}); }
+$("skipBtn").onclick=function(){ next(true); };
+$("prevBtn").onclick=function(){ if(S.pos>0){ S.pos--; S.stage=0; S.turn=1-S.turn; save(); render(); } };
+
+function finish(){
+  $("table").hidden=true; var d=$("done"); d.hidden=false;
+  var ag=S.again.slice().sort(function(a,b){return a-b;});
+  d.innerHTML='<h2>You went through every card!</h2><p>'+esc(name(0))+' read '+S.scores[0]+' correctly · '+esc(name(1))+' read '+S.scores[1]+' correctly</p>'+
+    (ag.length?'<p>Practice again ('+ag.length+'):</p><p class="again-list">'+ag.map(function(i){return V[i][0];}).join("　")+'</p>':'<p>No words in the practice-again pile. Great teamwork!</p>')+
+    '<div class="actions">'+(ag.length?'<button type="button" class="big" id="doAgain">Practice these '+ag.length+'</button>':'')+'<button type="button" class="big again" id="restartSet">Go through this set again</button></div>';
+  if($("doAgain")) $("doAgain").onclick=function(){ S.set="again"; buildOrder(); save(); render(); };
+  $("restartSet").onclick=function(){ buildOrder(); save(); render(); };
+}
+function renderGrid(){
+  var cur=S.order[S.pos];
+  $("grid").innerHTML=V.map(function(w,i){ var m=S.marks[i];
+    return '<button type="button" class="tile'+(m?" "+m:"")+(i===cur?" cur":"")+'" data-i="'+i+'"><span class="n">#'+(i+1)+'</span><span class="t">'+w[0]+'</span></button>'; }).join("");
+}
+$("grid").addEventListener("click",function(e){ var t=e.target.closest(".tile"); if(!t) return; var i=+t.dataset.i;
+  var p=S.order.indexOf(i); if(p<0){ S.set="all"; S.shuffle=false; buildOrder(); p=i; }
+  S.pos=p; S.stage=0; save(); render(); $("table").scrollIntoView({behavior:"smooth",block:"start"}); });
+
+$("setSel").onchange=function(){ S.set=this.value; buildOrder(); save(); render(); };
+$("shuffleBtn").onclick=function(){ S.shuffle=!S.shuffle; buildOrder(); save(); render(); };
+$("nameA").value=S.names[0]; $("nameB").value=S.names[1];
+$("nameA").oninput=function(){ S.names[0]=this.value; save(); render(); };
+$("nameB").oninput=function(){ S.names[1]=this.value; save(); render(); };
+(function(){ var b=$("resetBtn"), t=null, l=b.textContent;
+  b.onclick=function(){ if(!b.classList.contains("armed")){ b.classList.add("armed"); b.textContent="Tap again to clear all progress"; t=setTimeout(function(){ b.classList.remove("armed"); b.textContent=l; },4000); return; }
+    clearTimeout(t); b.classList.remove("armed"); b.textContent=l; var nm=S.names; S={names:nm,set:"all",shuffle:false,order:null,pos:0,turn:0,stage:0,marks:{},scores:[0,0],again:[]}; buildOrder(); save(); render(); }; })();
+document.addEventListener("keydown",function(e){ if(e.target.tagName==="INPUT"||e.target.tagName==="SELECT") return;
+  if(e.key===" "||e.key==="Enter"){ var b=$("go1")||$("go2"); if(b){ e.preventDefault(); b.click(); } } });
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+render();
+</script>
+</body></html>
